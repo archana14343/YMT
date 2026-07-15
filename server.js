@@ -60,3 +60,9 @@ mongoose.connect(MONGO_URI)
     .catch(err => console.error("Database connection failure:", err));
 
 app.listen(PORT, () => console.log(`Server blasting off on port ${PORT}`));
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});

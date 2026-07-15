@@ -124,46 +124,86 @@
         /* ==========================================
            NAVIGATION Hub
            ========================================== */
-           /* Mobile view-kaga */
-@media (max-width: 768px) {
-    header {
-        display: flex;
-        flex-direction: column; /* Items-ah vertical-a arrange pannum */
-        align-items: center;    /* Center-la align pannum */
-        padding: 10px;
+
+.menu-toggle{
+    display:none;
+    font-size:30px;
+    color:#fff;
+    cursor:pointer;
+}
+
+@media screen and (max-width:768px){
+
+    nav{
+        padding:15px 20px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
     }
-    .logo-container {
-        margin-bottom: 10px;
+
+    .nav-brand img{
+        width:45px;
+        height:45px;
     }
-    .nav-buttons {
-        display: flex;
-        gap: 10px;
-        width: 100%;
-        justify-content: center;
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        background:#0b0713;
+        position:absolute;
+        top:75px;
+        left:0;
+        padding:20px;
+        text-align:center;
+        gap:20px;
+        z-index:999;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links a{
+        display:block;
+        font-size:16px;
+        padding:10px 0;
+    }
+
+    nav .btn-purple{
+        display:none;
+    }
+
+    .hero-content{
+        padding:0 20px;
+        text-align:center;
+    }
+
+    .hero-title{
+        font-size:50px;
+        line-height:1.2;
+    }
+
+    .hero-action-row{
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+        width:100%;
+    }
+
+    .hero-action-row a{
+        width:100%;
+        text-align:center;
     }
 }
-        nav {
-            position: fixed; top: 0; width: 100%; padding: 25px 6%;
-            display: flex; justify-content: space-between; align-items: center;
-            z-index: 1000; transition: all 0.5s ease;
-        }
-        nav.scrolled {
-            background: rgba(11, 7, 19, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            padding: 16px 6%; border-bottom: 1px solid rgba(214, 197, 240, 0.15);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-        .nav-brand img { height: 50px; width: 50px; display: block; border-radius: 50%; object-fit: cover; border: 2px solid var(--purple-theme); transition: transform 0.3s; }
-        .nav-brand img:hover { transform: scale(1.05); }
-        .nav-links { display: flex; gap: 65px; margin: 0 auto; align-items: center; }
-        .nav-links a { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; position: relative; transition: color 0.3s; font-weight: 500; }
-        .nav-links a::after {
-            content: ''; position: absolute; bottom: -5px; left: 0;
-            width: 0%; height: 1px; background: var(--purple-theme); transition: width 0.4s ease;
-            box-shadow: 0 0 8px var(--purple-theme);
-        }
-        .nav-links a:hover::after { width: 100%; }
-        .nav-links a:hover { color: var(--purple-theme); }
 
+
+    
         /* Premium Buttons */
         .btn-purple {
             background: linear-gradient(45deg, #5c3b8c, var(--purple-theme), #b29bd6, var(--purple-theme));
@@ -489,6 +529,9 @@
         <a href="#hero" class="nav-brand">
             <img src="logo.jpeg" alt="Yamunas Magical Touch Studio Logo">
         </a> 
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
         <div class="nav-links">
             <a href="#hero">Home</a>
             <a href="#about">About</a>
