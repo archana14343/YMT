@@ -124,87 +124,45 @@
         /* ==========================================
            NAVIGATION Hub
            ========================================== */
-
-.menu-toggle{
+    .menu-toggle{
     display:none;
     font-size:30px;
     color:#fff;
     cursor:pointer;
 }
 
-@media screen and (max-width:768px){
+@media (max-width:768px){
 
-    nav{
-        padding:15px 20px;
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        flex-wrap:wrap;
-    }
-
-    .nav-brand img{
-        width:45px;
-        height:45px;
-    }
-
-    .menu-toggle{
-        display:block;
-    }
-
-    .nav-links{
-        display:none;
-        flex-direction:column;
-        width:100%;
-        background:#0b0713;
-        position:absolute;
-        top:75px;
-        left:0;
-        padding:20px;
-        text-align:center;
-        gap:20px;
-        z-index:999;
-    }
-
-    .nav-links.active{
-        display:flex;
-    }
-
-    .nav-links a{
-        display:block;
-        font-size:16px;
-        padding:10px 0;
-    }
-
-    nav .btn-purple{
-        display:none;
-    }
-
-    .hero-content{
-        padding:0 20px;
-        text-align:center;
-    }
-
-    .hero-title{
-        font-size:50px;
-        line-height:1.2;
-    }
-
-    .hero-action-row{
-        display:flex;
-        flex-direction:column;
-        gap:15px;
-        width:100%;
-    }
-
-    .hero-action-row a{
-        width:100%;
-        text-align:center;
-    }
+nav{
+    padding:15px 20px;
 }
 
+.menu-toggle{
+    display:block;
+}
 
-    
-        /* Premium Buttons */
+.nav-links{
+    display:none;
+    position:absolute;
+    top:80px;
+    left:0;
+    width:100%;
+    background:rgba(11,7,19,.95);
+    flex-direction:column;
+    gap:20px;
+    padding:20px 0;
+}
+
+.nav-links.active{
+    display:flex;
+}
+
+.desktop-btn{
+    display:none;
+}
+
+}
+   /* Premium Buttons */
         .btn-purple {
             background: linear-gradient(45deg, #5c3b8c, var(--purple-theme), #b29bd6, var(--purple-theme));
             background-size: 200% 200%; color: var(--bg);
@@ -541,7 +499,7 @@
             <a href="#reviews">Reviews</a>
             <a href="#contact">Contact</a>
         </div>
-        <a href="#contact" class="btn-purple">Book Now <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn-purple desktop-btn">Book Now <i class="fas fa-arrow-right"></i></a>
     </nav>
     
     <header id="hero">
@@ -1123,6 +1081,12 @@
                 document.getElementById('ymt-async-form').reset();
             });
         });
+        const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
     </script>
 </body>
 </html>
